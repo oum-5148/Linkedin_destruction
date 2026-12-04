@@ -8,7 +8,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Configure Apache
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN sed -ri 's!/var/www/html!/var/www/html/public!g' \
@@ -25,6 +24,7 @@ COPY . .
 ENV APP_ENV=prod
 ENV APP_DEBUG=0
 ENV APP_SECRET=temporary-deployment-secret
+ENV TRUSTED_PROXIES=127.0.0.1
 
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
