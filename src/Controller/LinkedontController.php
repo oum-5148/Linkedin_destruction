@@ -8,7 +8,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class LinkedontController extends AbstractController
 {
-    #[Route('/linkedont', name: 'app_linkedont')]
+    #[Route('/play', name: 'app_linkedont')]
     public function index(): Response
     {
         return $this->render('linkedont/index.html.twig');
