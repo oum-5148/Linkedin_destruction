@@ -1,0 +1,763 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}LINKEDON'T — Time to Unconnect{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f1f4ff;
+            --panel: rgba(255, 255, 255, 0.94);
+            --ink: #263451;
+            --navy: #29365f;
+            --muted: #687795;
+            --blue: #2877dc;
+            --blue-dark: #1a4f96;
+            --pink: #f65b83;
+            --gold: #ffe08c;
+            --line: #dce2f3;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 20%, #dce8ff 0, transparent 32%),
+                radial-gradient(circle at 90% 80%, #fce5f1 0, transparent 30%),
+                var(--bg);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        a { color: inherit; }
+
+        .start-topbar {
+            flex-shrink: 0;
+            height: 62px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 3px 15px #34446b0d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            background: var(--blue);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 900;
+            border-radius: 7px;
+            padding: 1px 8px;
+            line-height: 1.2;
+        }
+
+        .brand-name {
+            color: #31466e;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand-name span { color: var(--blue); }
+
+        .win-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: #eef4ff;
+            border: 1px solid #d2e2ff;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+        }
+
+        .start-main {
+            flex: 1;
+            min-height: 0;
+            width: min(1180px, 88%);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero-copy { position: relative; z-index: 2; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--blue);
+        }
+
+        h1 {
+            max-width: 620px;
+            margin: 0;
+            color: var(--navy);
+            font-size: clamp(42px, 5.4vw, 72px);
+            font-weight: 900;
+            line-height: .94;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--navy);
+        }
+
+        h1 .highlight {
+            position: relative;
+            display: inline-block;
+            color: var(--blue);
+        }
+
+        h1 .highlight::after {
+            content: "";
+            position: absolute;
+            left: -2px;
+            right: -4px;
+            bottom: 3px;
+            height: 10px;
+            border-radius: 4px;
+            background: var(--gold);
+            transform: rotate(-1.5deg);
+            z-index: -1;
+        }
+
+        .hero-description {
+            max-width: 485px;
+            margin: 16px 0 14px;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .hero-description strong {
+            color: var(--navy);
+            font-weight: 900;
+        }
+
+        .win-goal-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 485px;
+            margin-bottom: 20px;
+            padding: 10px 14px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #d7e2fb;
+            box-shadow: 0 4px 12px #34446b0a;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .win-goal-box span.badge {
+            flex-shrink: 0;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: var(--navy);
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .start-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 58px;
+            padding: 0 28px;
+            border: 0;
+            border-radius: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--blue), #4589e6);
+            box-shadow: 0 6px 0 var(--blue-dark), 0 14px 24px #2877dc3b;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 0.2px;
+            transition: transform .15s, box-shadow .15s, filter .15s;
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+            box-shadow: 0 8px 0 var(--blue-dark), 0 18px 28px #2877dc4d;
+        }
+
+        .start-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--blue-dark);
+        }
+
+        .start-button .arrow {
+            font-size: 20px;
+            transition: transform .2s;
+        }
+
+        .start-button:hover .arrow { transform: translateX(5px); }
+
+        .button-note {
+            color: #7c89a8;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .button-note span { color: var(--pink); }
+
+        /* LIVE HAMMER DEMO SCENE */
+
+        .chaos-scene {
+            position: relative;
+            height: 390px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scene-glow {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #b7d7ff66, #f7d9e844 60%, transparent 75%);
+            filter: blur(26px);
+        }
+
+        .fake-feed {
+            position: relative;
+            width: min(375px, 100%);
+            padding: 14px;
+            border: 1px solid #e2e5f4;
+            border-radius: 18px;
+            background: var(--panel);
+            box-shadow: 0 18px 40px #34446b1a;
+            transform: rotate(2.5deg);
+        }
+
+        .feed-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 2px 10px;
+            border-bottom: 1px solid #edf0f6;
+            color: #8490a8;
+            font-size: 9.5px;
+            font-weight: 800;
+        }
+
+        .feed-brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #31466e;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .feed-brand span {
+            background: var(--blue);
+            color: #fff;
+            border-radius: 5px;
+            padding: 0 5px;
+            font-size: 12px;
+        }
+
+        .feed-post {
+            position: relative;
+            margin-top: 10px;
+            padding: 11px 12px;
+            border: 1px solid #e6ebfa;
+            border-radius: 13px;
+            background: #f7f9ff;
+            box-shadow: 0 3px 10px #34446b08;
+        }
+
+        /* Target block that gets hit by the hammer and vanishes */
+        .feed-post.demo-target {
+            border-color: #c9dbff;
+            transform-origin: center;
+            animation: demo-block-vanish 4.2s ease-in-out infinite;
+        }
+
+        .feed-post.second-post {
+            transform: translateX(-8px) rotate(-1.5deg);
+        }
+
+        .post-person {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .post-avatar {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9edff;
+            font-size: 15px;
+        }
+
+        .post-person small {
+            display: block;
+            color: #8994aa;
+            font-size: 9.5px;
+            font-weight: 700;
+        }
+
+        .post-text {
+            margin: 8px 0 6px;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .post-tags {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .fake-notification {
+            position: absolute;
+            top: 16px;
+            right: -22px;
+            z-index: 3;
+            padding: 9px 13px;
+            border: 1px solid #f7c3d1;
+            border-radius: 13px;
+            color: var(--ink);
+            background: #fff5f8;
+            box-shadow: 0 8px 20px #34446b1a;
+            font-size: 10.5px;
+            font-weight: 800;
+            line-height: 1.35;
+            transform: rotate(6deg);
+        }
+
+        .fake-notification b {
+            color: var(--pink);
+            font-weight: 900;
+        }
+
+        /* Flying Demo Hammer */
+        .demo-hammer {
+            position: absolute;
+            right: 26px;
+            bottom: 48px;
+            z-index: 6;
+            width: 44px;
+            height: 62px;
+            pointer-events: none;
+            animation: demo-hammer-throw 4.2s cubic-bezier(.25, .8, .35, 1) infinite;
+        }
+
+        .demo-hammer .h-handle {
+            position: absolute;
+            left: 18px;
+            top: 20px;
+            width: 8px;
+            height: 40px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #b8783e, #e3a362 50%, #995f2b);
+            border: 1px solid #6e4118;
+        }
+
+        .demo-hammer .h-head {
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            width: 36px;
+            height: 20px;
+            border-radius: 5px;
+            background: linear-gradient(180deg, #627292, #37435c);
+            border: 2px solid #222b3d;
+            box-shadow: 0 3px 6px #0003;
+        }
+
+        /* Impact Flash & SMASH! burst timed with hammer hit */
+        .impact {
+            position: absolute;
+            z-index: 7;
+            top: 96px;
+            left: 118px;
+            color: #fff;
+            font-size: 36px;
+            font-weight: 900;
+            -webkit-text-stroke: 3px #2a4a8c;
+            text-shadow: 0 4px 0 #1c3566;
+            pointer-events: none;
+            opacity: 0;
+            animation: demo-smash-burst 4.2s ease-out infinite;
+        }
+
+        .cat-chaos {
+            position: absolute;
+            z-index: 5;
+            right: -12px;
+            bottom: 6px;
+            font-size: 86px;
+            line-height: 1;
+            filter: drop-shadow(0 8px 8px #34446b30);
+            animation: cat-recoil 4.2s ease-in-out infinite;
+        }
+
+        .cat-caption {
+            position: absolute;
+            right: 46px;
+            bottom: -10px;
+            z-index: 6;
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: var(--gold);
+            background: var(--navy);
+            box-shadow: 0 5px 14px #29365f44;
+            font-size: 9.5px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            transform: rotate(-3deg);
+        }
+
+        .scene-sticker {
+            position: absolute;
+            left: -18px;
+            bottom: 24px;
+            padding: 7px 12px;
+            border: 1px solid #d5e0ff;
+            border-radius: 11px;
+            color: #3264a6;
+            background: #edf3ff;
+            box-shadow: 0 6px 14px #34446b14;
+            font-size: 9.5px;
+            font-weight: 900;
+            transform: rotate(-6deg);
+        }
+
+        /* BOTTOM TICKER + FOOTER */
+
+        .bottom-bar {
+            flex-shrink: 0;
+        }
+
+        .ticker {
+            width: 100%;
+            overflow: hidden;
+            border-top: 2px solid #1d294c;
+            border-bottom: 2px solid #1d294c;
+            background: linear-gradient(90deg, #29365f, #414d82);
+            color: #fff;
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            padding: 9px 0;
+            animation: ticker-scroll 24s linear infinite;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.3px;
+        }
+
+        .ticker-track span { padding: 0 22px; }
+        .ticker-track b { color: var(--gold); }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 7%;
+            background: rgba(255, 255, 255, 0.72);
+            color: #8490a8;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+
+        .footer strong {
+            color: var(--blue);
+            font-weight: 900;
+        }
+
+        /* KEYFRAMES FOR DEMO LOOP (4.2s cycle, impact at ~36%) */
+
+        @keyframes demo-hammer-throw {
+            0%, 10% {
+                transform: translate(0, 0) rotate(24deg) scale(0.85);
+                opacity: 0;
+            }
+            16% {
+                transform: translate(0, 0) rotate(24deg) scale(1);
+                opacity: 1;
+            }
+            36% {
+                transform: translate(-185px, -175px) rotate(740deg) scale(1.05);
+                opacity: 1;
+            }
+            44% {
+                transform: translate(-195px, -165px) rotate(770deg) scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(0, 0) rotate(24deg) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        @keyframes demo-block-vanish {
+            0%, 34% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1);
+            }
+            37% {
+                opacity: 1;
+                transform: scale(1.06) rotate(-3deg);
+                filter: brightness(1.25);
+            }
+            45% {
+                opacity: 0;
+                transform: scale(0.55) translateY(24px) rotate(10deg);
+            }
+            82% {
+                opacity: 0;
+                transform: scale(0.88) translateY(-8px) rotate(0deg);
+            }
+            92%, 100% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+            }
+        }
+
+        @keyframes demo-smash-burst {
+            0%, 34% {
+                opacity: 0;
+                transform: rotate(-14deg) scale(0.4);
+            }
+            38% {
+                opacity: 1;
+                transform: rotate(-12deg) scale(1.18);
+            }
+            50% {
+                opacity: 1;
+                transform: rotate(-10deg) scale(1);
+            }
+            58%, 100% {
+                opacity: 0;
+                transform: rotate(-10deg) scale(0.8);
+            }
+        }
+
+        @keyframes cat-recoil {
+            0%, 12%, 100% { transform: rotate(-10deg) translateY(0); }
+            18% { transform: rotate(8deg) translateY(-10px) scale(1.06); }
+            36% { transform: rotate(-16deg) translateY(3px) scale(0.96); }
+            48% { transform: rotate(-6deg) translateY(-6px); }
+        }
+
+        @keyframes ticker-scroll {
+            to { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 880px) {
+            html, body {
+                height: auto;
+                overflow-y: auto;
+            }
+            .start-main { padding: 28px 0; }
+            .hero { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+            .eyebrow, .hero-actions { justify-content: center; }
+            .hero-description, .win-goal-box { margin-left: auto; margin-right: auto; }
+            .chaos-scene { height: 350px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <header class="start-topbar">
+        <a class="brand" href="{{ path('app_home') }}">
+            <span class="brand-icon">in</span>
+            <span class="brand-name">LINKE<span>DON'T</span></span>
+        </a>
+
+
+    </header>
+
+    <main class="start-main">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>
+                    Your feed.<br>
+                    Your <span class="outline">enemy.</span><br>
+                    <span class="highlight">DESTROY.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Tired of 5 AM hustle gurus, humblebrags, and pointless alerts?
+                    Click anything on the page and your cat smashes it into pieces.
+                </p>
+
+                <div class="win-goal-box">
+                    <span class="badge">HOW TO WIN</span>
+                    <span>Leave <strong>no writing, no posts, nothing</strong> standing on the page!</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="start-button" href="{{ path('app_linkedont') }}">
+                        <span>💥</span>
+                        I'VE HAD ENOUGH
+                        <span class="arrow">→</span>
+                    </a>
+
+                    <div class="button-note">
+                        EVERY CLICK BREAKS SOMETHING.<br>
+                        <span>CLEAR IT ALL TO WIN.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chaos-scene" aria-hidden="true">
+                <div class="scene-glow"></div>
+
+                <div class="fake-feed">
+                    <div class="feed-top">
+                        <div class="feed-brand"><span>in</span> LinkedIn</div>
+                        <span>LIVE DEMO PREVIEW</span>
+                    </div>
+
+                    <div class="feed-post demo-target">
+                        <div class="post-person">
+                            <div class="post-avatar">👨🏻‍💼</div>
+                            <div>
+                                The Hustle Guru
+                                <small>CEO | Visionary | Sleeps 3 hours</small>
+                            </div>
+                        </div>
+                        <div class="post-text">
+                            I woke up at 3:47 AM to disrupt the concept of sleep. Agree? 🚀
+                        </div>
+                        <div class="post-tags">#Hustle #Grind #Blessed</div>
+                    </div>
+
+                    <div class="feed-post second-post">
+                        <div class="post-person">
+                            <div class="post-avatar">🧙</div>
+                            <div>
+                                Corporate Wizard
+                                <small>Chief Synergy Officer</small>
+                            </div>
+                        </div>
+                        <div class="post-text">
+                            Let's leverage our synergies to optimize scalable paradigms.
+                        </div>
+                        <div class="post-tags">#Innovation #Leadership</div>
+                    </div>
+                </div>
+
+                <div class="fake-notification">
+                    <b>NEW ALERT!</b><br>
+                    Someone viewed your profile.
+                </div>
+
+                <div class="demo-hammer">
+                    <div class="h-handle"></div>
+                    <div class="h-head"></div>
+                </div>
+
+                <div class="impact">SMASH!</div>
+                <div class="scene-sticker">🎯 GOAL: WIPE EVERY WORD</div>
+                <div class="cat-chaos">🐈</div>
+                <div class="cat-caption">LEAVE NOTHING STANDING</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="bottom-bar">
+        <div class="ticker">
+            <div class="ticker-track">
+                {% for i in 1..2 %}
+                    <span>LEAVE NO WRITING LEFT</span><b>✳</b>
+                    <span>SMASH EVERY POST & ALERT</span><b>✳</b>
+                    <span>UPGRADE YOUR CAT'S ARSENAL</span><b>✳</b>
+                    <span>CLEAR THE ENTIRE PAGE TO WIN</span><b>✳</b>
+                {% endfor %}
+            </div>
+        </div>
+
+        <footer class="footer">
+            <span>LINKEDON'T © 2026 — UNCONNECT. UNWIND. UNLEASH.</span>
+            <strong>MADE FOR PEOPLE WHO NEED A BREAK.</strong>
+        </footer>
+    </div>
+{% endblock %}
